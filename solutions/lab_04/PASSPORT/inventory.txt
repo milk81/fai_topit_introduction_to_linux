@@ -1,0 +1,223 @@
+ПАСПОРТ СИСТЕМЫ И АУДИТ БЕЗОПАСНОСТИ (v4)
+Для работы требуются права root или sudo. Режим запуска: root
+
+=== 1. Хост и пользователь ===
+Дата: Thu Dec 24 04:16:55 MSK 2026
+Хост: linuxlab
+Пользователь: root
+Активные сессии:
+runner   sshd         Dec 24 04:16 (10.0.2.2)
+
+=== 2. ОС и ядро ===
+Ядро: Linux 6.12.122+deb13-cloud-amd64 x86_64
+ОС: Debian GNU/Linux 13 (trixie)
+
+=== 3. Оборудование ===
+CPU: QEMU TCG CPU version 2.5+ (ядер: 2)
+RAM: 2572376 kB
+Плата: нет данных, BIOS: 1.16.3-debian-1.16.3-2
+
+=== 4. Устройства PCI ===
+00:00.0 Host bridge: Intel Corporation 440FX - 82441FX PMC [Natoma] (rev 02)
+00:01.0 ISA bridge: Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]
+00:01.1 IDE interface: Intel Corporation 82371SB PIIX3 IDE [Natoma/Triton II]
+00:01.3 Bridge: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 03)
+00:02.0 VGA compatible controller: Device 1234:1111 (rev 02)
+00:03.0 Ethernet controller: Red Hat, Inc. Virtio network device
+00:04.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:05.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:06.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:07.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:08.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:09.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:0a.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:0b.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:0c.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+
+=== 5. Текущий каталог ===
+Каталог: /opt/lab_04
+total 48
+drwxr-xr-x 4 root root 4096 Dec 24 04:16 .
+drwxr-xr-x 7 root root 4096 Dec 24 04:08 ..
+drwx------ 3 root root 4096 Dec 24 04:11 PASSPORT
+-rw-r--r-- 1 root root   12 Dec 24 04:11 lol.txt
+-rw-r--r-- 1 root root  188 Dec 24 04:16 original.txt
+drwxr-xr-x 2 root root 4096 Dec 24 04:06 output
+-rwxr-xr-x 1 root root 8664 Dec 24 04:06 script_passport_v4.sh
+-rw-r--r-- 1 root root  101 Dec 24 04:16 snapshot.txt
+-rwxr-xr-x 1 root root 5481 Dec 24 04:11 storage.sh
+
+=== 6. Пользователи ===
+root (UID 0) | группы: root | вход: 02:45 | смена пароля: Dec 23, 2026
+runner (UID 1000) | группы: runner | вход: Thu Dec 24 04:16:54 +0300 2026 | смена пароля: Dec 23, 2026
+za-1 (UID 1001) | группы: za-1 sudo users | вход: Thu Dec 24 02:47:40 +0300 2026 | смена пароля: Dec 23, 2026
+u1 (UID 1002) | группы: u1 project | вход: Thu Dec 24 02:45:28 +0300 2026 | смена пароля: Dec 23, 2026
+u2 (UID 1003) | группы: u2 project | вход: нет данных | смена пароля: Dec 23, 2026
+u3 (UID 1004) | группы: u3 project | вход: Thu Dec 24 02:45:35 +0300 2026 | смена пароля: Dec 23, 2026
+u4 (UID 1005) | группы: u4 readers | вход: нет данных | смена пароля: Dec 23, 2026
+u5 (UID 1006) | группы: u5 readers | вход: нет данных | смена пароля: Dec 23, 2026
+
+=== 7. Параметры sshd ===
+permitrootlogin = no (задан явно: /etc/ssh/sshd_config.d/00-lab.conf:1:PermitRootLogin no)
+port = 22 (по умолчанию)
+logingracetime = 30 (задан явно: /etc/ssh/sshd_config.d/00-lab.conf:7:LoginGraceTime 30)
+maxauthtries = 2 (задан явно: /etc/ssh/sshd_config.d/00-lab.conf:6:MaxAuthTries 2)
+passwordauthentication = no (задан явно: /etc/ssh/sshd_config:57:PasswordAuthentication no)
+pubkeyauthentication = yes (задан явно: /etc/ssh/sshd_config.d/00-lab.conf:2:PubkeyAuthentication yes)
+
+=== 8. Топ-5 процессов по памяти ===
+    PID    PPID USER     %MEM COMMAND
+    808       1 root      0.8 dmeventd
+    721       1 root      0.8 unattended-upgr
+    307       1 root      0.5 systemd-journal
+    353       1 systemd+  0.5 systemd-resolve
+      1       0 root      0.5 systemd
+
+=== 9. Подозрительные учётные записи ===
+Пустой пароль в /etc/shadow:
+  нет
+Пользователи с UID 0 (кроме root):
+  нет
+
+=== 10. Файлы с suid в /usr/bin и /usr/sbin ===
+     3907     72 -rwsr-xr-x   1 root     root        70632 Dec 15 19:18 /usr/bin/chfn
+     3909     52 -rwsr-xr-x   1 root     root        52808 Dec 15 19:18 /usr/bin/chsh
+     3916     88 -rwsr-xr-x   1 root     root        88248 Dec 15 19:18 /usr/bin/gpasswd
+     3381     72 -rwsr-xr-x   1 root     root        72072 Jul 31 18:34 /usr/bin/mount
+     2741     20 -rwsr-xr-x   1 root     root        18816 Jul 31 18:34 /usr/bin/newgrp
+     3918    120 -rwsr-xr-x   1 root     root       121656 Dec 15 19:18 /usr/bin/passwd
+     4297     84 -rwsr-xr-x   1 root     root        84360 Jul 31 18:34 /usr/bin/su
+    12397    304 -rwsr-xr-x   1 root     root       310552 Sep 29 17:02 /usr/bin/sudo
+     3382     56 -rwsr-xr-x   1 root     root        55688 Jul 31 18:34 /usr/bin/umount
+
+=== 11. Диски ===
+sr0  370K    2048 QEMU DVD-ROM
+vda    2G     512 
+vdb    2G     512 
+vdc    2G     512 
+vdd    2G     512 
+vde    2G     512 
+vdf    2G     512 
+vdg   12G     512 
+vdh    2G     512 
+vdi    2G     512 
+/dev/vda sector=512 count512=4194304
+/dev/vdb sector=512 count512=4194304
+/dev/vdc sector=512 count512=4194304
+/dev/vdd sector=512 count512=4194304
+/dev/vde sector=512 count512=4194304
+/dev/vdf sector=512 count512=4194304
+/dev/vdg sector=512 count512=25165824
+/dev/vdh sector=512 count512=4194304
+/dev/vdi sector=512 count512=4194304
+
+=== 12. Разделы ===
+NAME="sr0" PKNAME="—" SIZE="370K" PTTYPE="—" PARTUUID="—" TYPE="rom"
+NAME="vda" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—" TYPE="disk"
+NAME="vda1" PKNAME="vda" SIZE="2G" PTTYPE="gpt" PARTUUID="a5d792e8-3179-499b-a4fc-6e6d507c0f13" TYPE="part"
+NAME="vdb" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—" TYPE="disk"
+NAME="vdb1" PKNAME="vdb" SIZE="2G" PTTYPE="gpt" PARTUUID="9bdbb53a-9e03-4236-b259-b7a54e4a8f34" TYPE="part"
+NAME="gr01-lv_linear" PKNAME="vdb1" SIZE="4G" PTTYPE="—" PARTUUID="—" TYPE="lvm"
+NAME="vdc" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—" TYPE="disk"
+NAME="vdc1" PKNAME="vdc" SIZE="2G" PTTYPE="gpt" PARTUUID="df98593b-b7b9-4ae2-a397-c55994635996" TYPE="part"
+NAME="gr01-lv_linear" PKNAME="vdc1" SIZE="4G" PTTYPE="—" PARTUUID="—" TYPE="lvm"
+NAME="vdd" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—" TYPE="disk"
+NAME="vdd1" PKNAME="vdd" SIZE="2G" PTTYPE="gpt" PARTUUID="acaffd67-a7e0-4f86-94f2-0ea03a5e231a" TYPE="part"
+NAME="gr02-lv_stripe" PKNAME="vdd1" SIZE="4G" PTTYPE="—" PARTUUID="—" TYPE="lvm"
+NAME="vde" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—" TYPE="disk"
+NAME="vde1" PKNAME="vde" SIZE="2G" PTTYPE="gpt" PARTUUID="16a82a4f-b6ed-4b5f-b8b2-3a7620086089" TYPE="part"
+NAME="gr02-lv_stripe" PKNAME="vde1" SIZE="4G" PTTYPE="—" PARTUUID="—" TYPE="lvm"
+NAME="vdf" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—" TYPE="disk"
+NAME="vdf1" PKNAME="vdf" SIZE="2G" PTTYPE="gpt" PARTUUID="ed4a12de-48bc-4e73-864a-ac01148ac1b0" TYPE="part"
+NAME="gr03-lv_mirror_rmeta_0" PKNAME="vdf1" SIZE="4M" PTTYPE="—" PARTUUID="—" TYPE="lvm"
+NAME="gr03-lv_mirror" PKNAME="dm-2" SIZE="1G" PTTYPE="—" PARTUUID="—" TYPE="lvm"
+NAME="gr03-lv_mirror_rimage_0" PKNAME="vdf1" SIZE="1G" PTTYPE="—" PARTUUID="—" TYPE="lvm"
+NAME="gr03-lv_mirror" PKNAME="dm-3" SIZE="1G" PTTYPE="—" PARTUUID="—" TYPE="lvm"
+NAME="vdg" PKNAME="—" SIZE="12G" PTTYPE="gpt" PARTUUID="—" TYPE="disk"
+NAME="vdg1" PKNAME="vdg" SIZE="11.9G" PTTYPE="gpt" PARTUUID="fa6159d0-1def-4585-9286-ac4187b0fdcd" TYPE="part"
+NAME="vdg14" PKNAME="vdg" SIZE="3M" PTTYPE="gpt" PARTUUID="0de4940b-3791-4537-8c2a-5396822a4b61" TYPE="part"
+NAME="vdg15" PKNAME="vdg" SIZE="124M" PTTYPE="gpt" PARTUUID="6f55c1f0-70d5-4bfb-ad3f-748a9e0cb793" TYPE="part"
+NAME="vdh" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—" TYPE="disk"
+NAME="vdh1" PKNAME="vdh" SIZE="2G" PTTYPE="gpt" PARTUUID="40fb5d75-a29f-4064-8de1-26ef810c32c7" TYPE="part"
+NAME="gr03-lv_mirror_rmeta_1" PKNAME="vdh1" SIZE="4M" PTTYPE="—" PARTUUID="—" TYPE="lvm"
+NAME="gr03-lv_mirror" PKNAME="dm-9" SIZE="1G" PTTYPE="—" PARTUUID="—" TYPE="lvm"
+NAME="gr03-lv_mirror_rimage_1" PKNAME="vdh1" SIZE="1G" PTTYPE="—" PARTUUID="—" TYPE="lvm"
+NAME="gr03-lv_mirror" PKNAME="dm-10" SIZE="1G" PTTYPE="—" PARTUUID="—" TYPE="lvm"
+NAME="vdi" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—" TYPE="disk"
+NAME="vdi1" PKNAME="vdi" SIZE="2G" PTTYPE="gpt" PARTUUID="0d1160d4-87f5-4e01-a8dd-b71e3a0862f8" TYPE="part"
+NAME="gr01-lv_linear" PKNAME="vdi1" SIZE="4G" PTTYPE="—" PARTUUID="—" TYPE="lvm"
+
+=== 13. Файловые системы ===
+NAME="sr0" FSTYPE="iso9660" UUID="2026-12-24-02-36-54-00" LABEL="cidata" SIZE="370K" FSUSED="—" FSUSE%="—"
+NAME="vda" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="vda1" FSTYPE="ext4" UUID="767ebe37-efed-42e4-877e-ef60db3b6140" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="vdb" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="vdb1" FSTYPE="LVM2_member" UUID="aSLCZG-Wctv-PpRu-z4An-lRKS-d119-FETb8b" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="gr01-lv_linear" FSTYPE="ext4" UUID="ea13f15a-c9a9-43b2-9498-99f70344f1c4" LABEL="—" SIZE="4G" FSUSED="796K" FSUSE%="0%"
+NAME="vdc" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="vdc1" FSTYPE="LVM2_member" UUID="T4satZ-LU6X-y7O5-6Ngo-FXIT-HpWA-Se7P64" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="gr01-lv_linear" FSTYPE="ext4" UUID="ea13f15a-c9a9-43b2-9498-99f70344f1c4" LABEL="—" SIZE="4G" FSUSED="796K" FSUSE%="0%"
+NAME="vdd" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="vdd1" FSTYPE="LVM2_member" UUID="P3IK1r-jAgx-cmhe-XnIL-gwDp-sLAS-HRRF5Y" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="gr02-lv_stripe" FSTYPE="ext4" UUID="41996ace-49d0-4796-ad12-f40fb35caf01" LABEL="—" SIZE="4G" FSUSED="1M" FSUSE%="0%"
+NAME="vde" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="vde1" FSTYPE="LVM2_member" UUID="rKRXSe-2x1G-wdME-w25h-rifZ-m107-caJp30" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="gr02-lv_stripe" FSTYPE="ext4" UUID="41996ace-49d0-4796-ad12-f40fb35caf01" LABEL="—" SIZE="4G" FSUSED="1M" FSUSE%="0%"
+NAME="vdf" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="vdf1" FSTYPE="LVM2_member" UUID="vXDGH3-XwNa-BnhG-SKYM-ciOx-1NZA-lquqKL" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="gr03-lv_mirror_rmeta_0" FSTYPE="—" UUID="—" LABEL="—" SIZE="4M" FSUSED="—" FSUSE%="—"
+NAME="gr03-lv_mirror" FSTYPE="ext4" UUID="9442b478-8cf3-4df3-bff2-78fe756a3330" LABEL="—" SIZE="1G" FSUSED="284K" FSUSE%="0%"
+NAME="gr03-lv_mirror_rimage_0" FSTYPE="—" UUID="—" LABEL="—" SIZE="1G" FSUSED="—" FSUSE%="—"
+NAME="gr03-lv_mirror" FSTYPE="ext4" UUID="9442b478-8cf3-4df3-bff2-78fe756a3330" LABEL="—" SIZE="1G" FSUSED="284K" FSUSE%="0%"
+NAME="vdg" FSTYPE="—" UUID="—" LABEL="—" SIZE="12G" FSUSED="—" FSUSE%="—"
+NAME="vdg1" FSTYPE="ext4" UUID="f7fa76b9-de47-4ac4-a505-a77ff67a5067" LABEL="—" SIZE="11.9G" FSUSED="3.7G" FSUSE%="32%"
+NAME="vdg14" FSTYPE="—" UUID="—" LABEL="—" SIZE="3M" FSUSED="—" FSUSE%="—"
+NAME="vdg15" FSTYPE="vfat" UUID="B02D-2F85" LABEL="—" SIZE="124M" FSUSED="8.9M" FSUSE%="7%"
+NAME="vdh" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="vdh1" FSTYPE="LVM2_member" UUID="M71rIB-V08M-Mxwr-IbjW-zFup-kHWU-89xq0o" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="gr03-lv_mirror_rmeta_1" FSTYPE="—" UUID="—" LABEL="—" SIZE="4M" FSUSED="—" FSUSE%="—"
+NAME="gr03-lv_mirror" FSTYPE="ext4" UUID="9442b478-8cf3-4df3-bff2-78fe756a3330" LABEL="—" SIZE="1G" FSUSED="284K" FSUSE%="0%"
+NAME="gr03-lv_mirror_rimage_1" FSTYPE="—" UUID="—" LABEL="—" SIZE="1G" FSUSED="—" FSUSE%="—"
+NAME="gr03-lv_mirror" FSTYPE="ext4" UUID="9442b478-8cf3-4df3-bff2-78fe756a3330" LABEL="—" SIZE="1G" FSUSED="284K" FSUSE%="0%"
+NAME="vdi" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="vdi1" FSTYPE="LVM2_member" UUID="gdg7gY-YLmD-7h2d-ynmS-Sevp-cRqG-fVE2Rb" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="gr01-lv_linear" FSTYPE="ext4" UUID="ea13f15a-c9a9-43b2-9498-99f70344f1c4" LABEL="—" SIZE="4G" FSUSED="796K" FSUSE%="0%"
+Filesystem                 Type  Size  Used Avail Use% Mounted on
+/dev/vdg1                  ext4   12G  3.7G  7.4G  34% /
+/dev/mapper/gr01-lv_linear ext4  3.9G  796K  3.7G   1% /mnt/vol1
+/dev/mapper/gr02-lv_stripe ext4  3.9G  1.1M  3.7G   1% /mnt/vol2
+/dev/vdg15                 vfat  124M  8.9M  115M   8% /boot/efi
+/dev/mapper/gr03-lv_mirror ext4  974M  284K  906M   1% /mnt/vol3
+
+=== 14. Точки монтирования ===
+SOURCE                     TARGET      FSTYPE OPTIONS
+/dev/vdg1                  /           ext4   rw,relatime,discard,errors=remount-ro
+/dev/mapper/gr01-lv_linear |-/mnt/vol1 ext4   rw,relatime
+/dev/mapper/gr02-lv_stripe |-/mnt/vol2 ext4   rw,relatime,stripe=32
+/dev/vdg15                 |-/boot/efi vfat   rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro
+/dev/mapper/gr03-lv_mirror `-/mnt/vol3 ext4   rw,relatime
+
+=== 15. LVM ===
+  PV|VG|PSize|PFree
+  /dev/vdb1|gr01|<2.00g|0 
+  /dev/vdc1|gr01|<2.00g|0 
+  /dev/vdd1|gr02|<2.00g|0 
+  /dev/vde1|gr02|<2.00g|0 
+  /dev/vdf1|gr03|<2.00g|1016.00m
+  /dev/vdh1|gr03|<2.00g|1016.00m
+  /dev/vdi1|gr01|<2.00g|<1.99g
+  VG|VSize|VFree
+  gr01|<5.99g|<1.99g
+  gr02|3.99g|0 
+  gr03|3.99g|1.98g
+  LV|VG|LSize|Type|Devices
+  lv_linear|gr01|4.00g|linear|/dev/vdb1(0)
+  lv_linear|gr01|4.00g|linear|/dev/vdc1(0)
+  lv_linear|gr01|4.00g|linear|/dev/vdi1(0)
+  lv_stripe|gr02|3.99g|striped|/dev/vdd1(0),/dev/vde1(0)
+  lv_mirror|gr03|1.00g|raid1|lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  [lv_mirror_rimage_0]|gr03|1.00g|linear|/dev/vdf1(1)
+  [lv_mirror_rimage_1]|gr03|1.00g|linear|/dev/vdh1(1)
+  [lv_mirror_rmeta_0]|gr03|4.00m|linear|/dev/vdf1(0)
+  [lv_mirror_rmeta_1]|gr03|4.00m|linear|/dev/vdh1(0)
+

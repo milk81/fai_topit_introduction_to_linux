@@ -1,0 +1,156 @@
+ПАСПОРТ СИСТЕМЫ И АУДИТ БЕЗОПАСНОСТИ (v4)
+Для работы требуются права root или sudo. Режим запуска: root
+
+=== 1. Хост и пользователь ===
+Дата: Thu Dec 24 04:11:12 MSK 2026
+Хост: linuxlab
+Пользователь: root
+Активные сессии:
+runner   sshd         Dec 24 04:11 (10.0.2.2)
+
+=== 2. ОС и ядро ===
+Ядро: Linux 6.12.122+deb13-cloud-amd64 x86_64
+ОС: Debian GNU/Linux 13 (trixie)
+
+=== 3. Оборудование ===
+CPU: QEMU TCG CPU version 2.5+ (ядер: 2)
+RAM: 2572372 kB
+Плата: нет данных, BIOS: 1.16.3-debian-1.16.3-2
+
+=== 4. Устройства PCI ===
+00:00.0 Host bridge: Intel Corporation 440FX - 82441FX PMC [Natoma] (rev 02)
+00:01.0 ISA bridge: Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]
+00:01.1 IDE interface: Intel Corporation 82371SB PIIX3 IDE [Natoma/Triton II]
+00:01.3 Bridge: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 03)
+00:02.0 VGA compatible controller: Device 1234:1111 (rev 02)
+00:03.0 Ethernet controller: Red Hat, Inc. Virtio network device
+00:04.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:05.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:06.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:07.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:08.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:09.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:0a.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:0b.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:0c.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+
+=== 5. Текущий каталог ===
+Каталог: /opt/lab_04
+total 40
+drwxr-xr-x 4 root root 4096 Dec 24 04:11 .
+drwxr-xr-x 7 root root 4096 Dec 24 04:08 ..
+drwx------ 3 root root 4096 Dec 24 04:11 PASSPORT
+-rw-r--r-- 1 root root   12 Dec 24 04:11 lol.txt
+drwxr-xr-x 2 root root 4096 Dec 24 04:06 output
+-rwxr-xr-x 1 root root 8664 Dec 24 04:06 script_passport_v4.sh
+-rwxr-xr-x 1 root root 5399 Dec 24 04:07 storage.sh
+
+=== 6. Пользователи ===
+root (UID 0) | группы: root | вход: 02:45 | смена пароля: Dec 23, 2026
+runner (UID 1000) | группы: runner | вход: Thu Dec 24 04:11:09 +0300 2026 | смена пароля: Dec 23, 2026
+za-1 (UID 1001) | группы: za-1 sudo users | вход: Thu Dec 24 02:47:40 +0300 2026 | смена пароля: Dec 23, 2026
+u1 (UID 1002) | группы: u1 project | вход: Thu Dec 24 02:45:28 +0300 2026 | смена пароля: Dec 23, 2026
+u2 (UID 1003) | группы: u2 project | вход: нет данных | смена пароля: Dec 23, 2026
+u3 (UID 1004) | группы: u3 project | вход: Thu Dec 24 02:45:35 +0300 2026 | смена пароля: Dec 23, 2026
+u4 (UID 1005) | группы: u4 readers | вход: нет данных | смена пароля: Dec 23, 2026
+u5 (UID 1006) | группы: u5 readers | вход: нет данных | смена пароля: Dec 23, 2026
+
+=== 7. Параметры sshd ===
+permitrootlogin = no (задан явно: /etc/ssh/sshd_config.d/00-lab.conf:1:PermitRootLogin no)
+port = 22 (по умолчанию)
+logingracetime = 30 (задан явно: /etc/ssh/sshd_config.d/00-lab.conf:7:LoginGraceTime 30)
+maxauthtries = 2 (задан явно: /etc/ssh/sshd_config.d/00-lab.conf:6:MaxAuthTries 2)
+passwordauthentication = no (задан явно: /etc/ssh/sshd_config:57:PasswordAuthentication no)
+pubkeyauthentication = yes (задан явно: /etc/ssh/sshd_config.d/00-lab.conf:2:PubkeyAuthentication yes)
+
+=== 8. Топ-5 процессов по памяти ===
+    PID    PPID USER     %MEM COMMAND
+    677       1 root      0.8 unattended-upgr
+      1       0 root      0.5 systemd
+    307       1 systemd+  0.5 systemd-resolve
+    286       1 root      0.5 systemd-journal
+   3882     670 root      0.4 sshd-session
+
+=== 9. Подозрительные учётные записи ===
+Пустой пароль в /etc/shadow:
+  нет
+Пользователи с UID 0 (кроме root):
+  нет
+
+=== 10. Файлы с suid в /usr/bin и /usr/sbin ===
+     3907     72 -rwsr-xr-x   1 root     root        70632 Dec 15 19:18 /usr/bin/chfn
+     3909     52 -rwsr-xr-x   1 root     root        52808 Dec 15 19:18 /usr/bin/chsh
+     3916     88 -rwsr-xr-x   1 root     root        88248 Dec 15 19:18 /usr/bin/gpasswd
+     3381     72 -rwsr-xr-x   1 root     root        72072 Jul 31 18:34 /usr/bin/mount
+     2741     20 -rwsr-xr-x   1 root     root        18816 Jul 31 18:34 /usr/bin/newgrp
+     3918    120 -rwsr-xr-x   1 root     root       121656 Dec 15 19:18 /usr/bin/passwd
+     4297     84 -rwsr-xr-x   1 root     root        84360 Jul 31 18:34 /usr/bin/su
+    12397    304 -rwsr-xr-x   1 root     root       310552 Sep 29 17:02 /usr/bin/sudo
+     3382     56 -rwsr-xr-x   1 root     root        55688 Jul 31 18:34 /usr/bin/umount
+
+=== 11. Диски ===
+sr0  370K    2048 QEMU DVD-ROM
+vda    2G     512 
+vdb    2G     512 
+vdc    2G     512 
+vdd    2G     512 
+vde    2G     512 
+vdf    2G     512 
+vdg   12G     512 
+vdh    2G     512 
+vdi    2G     512 
+/dev/vda sector=512 count512=4194304
+/dev/vdb sector=512 count512=4194304
+/dev/vdc sector=512 count512=4194304
+/dev/vdd sector=512 count512=4194304
+/dev/vde sector=512 count512=4194304
+/dev/vdf sector=512 count512=4194304
+/dev/vdg sector=512 count512=25165824
+/dev/vdh sector=512 count512=4194304
+/dev/vdi sector=512 count512=4194304
+
+=== 12. Разделы ===
+NAME="sr0" PKNAME="—" SIZE="370K" PTTYPE="—" PARTUUID="—" TYPE="rom"
+NAME="vda" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—" TYPE="disk"
+NAME="vda1" PKNAME="vda" SIZE="2G" PTTYPE="gpt" PARTUUID="a5d792e8-3179-499b-a4fc-6e6d507c0f13" TYPE="part"
+NAME="vdb" PKNAME="—" SIZE="2G" PTTYPE="—" PARTUUID="—" TYPE="disk"
+NAME="vdc" PKNAME="—" SIZE="2G" PTTYPE="—" PARTUUID="—" TYPE="disk"
+NAME="vdd" PKNAME="—" SIZE="2G" PTTYPE="—" PARTUUID="—" TYPE="disk"
+NAME="vde" PKNAME="—" SIZE="2G" PTTYPE="—" PARTUUID="—" TYPE="disk"
+NAME="vdf" PKNAME="—" SIZE="2G" PTTYPE="—" PARTUUID="—" TYPE="disk"
+NAME="vdg" PKNAME="—" SIZE="12G" PTTYPE="gpt" PARTUUID="—" TYPE="disk"
+NAME="vdg1" PKNAME="vdg" SIZE="11.9G" PTTYPE="gpt" PARTUUID="fa6159d0-1def-4585-9286-ac4187b0fdcd" TYPE="part"
+NAME="vdg14" PKNAME="vdg" SIZE="3M" PTTYPE="gpt" PARTUUID="0de4940b-3791-4537-8c2a-5396822a4b61" TYPE="part"
+NAME="vdg15" PKNAME="vdg" SIZE="124M" PTTYPE="gpt" PARTUUID="6f55c1f0-70d5-4bfb-ad3f-748a9e0cb793" TYPE="part"
+NAME="vdh" PKNAME="—" SIZE="2G" PTTYPE="—" PARTUUID="—" TYPE="disk"
+NAME="vdi" PKNAME="—" SIZE="2G" PTTYPE="—" PARTUUID="—" TYPE="disk"
+
+=== 13. Файловые системы ===
+NAME="sr0" FSTYPE="iso9660" UUID="2026-12-24-02-36-54-00" LABEL="cidata" SIZE="370K" FSUSED="—" FSUSE%="—"
+NAME="vda" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="vda1" FSTYPE="ext4" UUID="767ebe37-efed-42e4-877e-ef60db3b6140" LABEL="—" SIZE="2G" FSUSED="284K" FSUSE%="0%"
+NAME="vdb" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="vdc" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="vdd" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="vde" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="vdf" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="vdg" FSTYPE="—" UUID="—" LABEL="—" SIZE="12G" FSUSED="—" FSUSE%="—"
+NAME="vdg1" FSTYPE="ext4" UUID="f7fa76b9-de47-4ac4-a505-a77ff67a5067" LABEL="—" SIZE="11.9G" FSUSED="3.7G" FSUSE%="32%"
+NAME="vdg14" FSTYPE="—" UUID="—" LABEL="—" SIZE="3M" FSUSED="—" FSUSE%="—"
+NAME="vdg15" FSTYPE="vfat" UUID="B02D-2F85" LABEL="—" SIZE="124M" FSUSED="8.9M" FSUSE%="7%"
+NAME="vdh" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+NAME="vdi" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSUSED="—" FSUSE%="—"
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/vdg1      ext4   12G  3.7G  7.4G  34% /
+/dev/vdg15     vfat  124M  8.9M  115M   8% /boot/efi
+/dev/vda1      ext4  2.0G  284K  1.9G   1% /mnt/disk1
+
+=== 14. Точки монтирования ===
+SOURCE     TARGET       FSTYPE OPTIONS
+/dev/vdg1  /            ext4   rw,relatime,discard,errors=remount-ro
+/dev/vdg15 |-/boot/efi  vfat   rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro
+/dev/vda1  `-/mnt/disk1 ext4   rw,relatime
+
+=== 15. LVM ===
+LVM не используется
+
