@@ -1,0 +1,92 @@
+ПАСПОРТ СИСТЕМЫ И АУДИТ БЕЗОПАСНОСТИ (v3)
+Для работы требуются права root или sudo. Режим запуска: root
+
+=== 1. Хост и пользователь ===
+Дата: Thu Dec 24 02:47:53 MSK 2026
+Хост: linuxlab
+Пользователь: root
+Активные сессии:
+runner   sshd         2026-12-24 02:47 (10.0.2.2)
+za-1     sshd         2026-12-24 02:47 (10.0.2.2)
+runner   sshd         2026-12-24 02:45 (10.0.2.2)
+za-1     sshd         2026-12-24 02:44 (10.0.2.2)
+
+=== 2. ОС и ядро ===
+Ядро: Linux 6.12.122+deb13-cloud-amd64 x86_64
+ОС: Debian GNU/Linux 13 (trixie)
+
+=== 3. Оборудование ===
+CPU: QEMU TCG CPU version 2.5+ (ядер: 2)
+RAM: 2572472 kB
+Плата: нет данных, BIOS: 1.16.3-debian-1.16.3-2
+
+=== 4. Устройства PCI ===
+00:00.0 Host bridge: Intel Corporation 440FX - 82441FX PMC [Natoma] (rev 02)
+00:01.0 ISA bridge: Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]
+00:01.1 IDE interface: Intel Corporation 82371SB PIIX3 IDE [Natoma/Triton II]
+00:01.3 Bridge: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 03)
+00:02.0 VGA compatible controller: Device 1234:1111 (rev 02)
+00:03.0 Ethernet controller: Red Hat, Inc. Virtio network device
+00:04.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+
+=== 5. Текущий каталог ===
+Каталог: /opt/lab_03
+total 72
+drwxr-xr-x 3 runner runner 4096 Dec 24 02:47 .
+drwxr-xr-x 4 root   root   4096 Dec 24 02:42 ..
+drwx------ 3 root   root   4096 Dec 24 02:47 PASSPORT
+-rw-r--r-- 1 runner runner 8430 Dec 24 02:41 REPORT.md
+-rw-r--r-- 1 root   root   3988 Dec 24 02:45 memory.tty
+-rw-r--r-- 1 root   root   1636 Dec 24 02:45 nano.tty
+-rwxr-xr-x 1 runner runner 2346 Dec 24 02:39 practice.sh
+-rwxr-xr-x 1 runner runner  600 Dec 24 02:42 processes.sh
+-rwxr-xr-x 1 runner runner  564 Dec 24 02:37 script31
+-rwxr-xr-x 1 runner runner  266 Dec 24 02:36 script32
+-rw-r--r-- 1 root   root    987 Dec 24 02:47 script32.log
+-rwxr-xr-x 1 runner runner 7213 Dec 24  2026 script_passport_v3.sh
+-rw-r--r-- 1 root   root   4311 Dec 24 02:45 tree.tty
+-rw-r--r-- 1 runner runner   73 Dec 24 02:37 u1
+
+=== 6. Пользователи ===
+root (UID 0) | группы: root | вход: 02:45 | смена пароля: Dec 23, 2026
+runner (UID 1000) | группы: runner | вход: Thu Dec 24 02:47:49 +0300 2026 | смена пароля: Dec 23, 2026
+za-1 (UID 1001) | группы: za-1 sudo users | вход: Thu Dec 24 02:47:40 +0300 2026 | смена пароля: Dec 23, 2026
+u1 (UID 1002) | группы: u1 project | вход: Thu Dec 24 02:45:28 +0300 2026 | смена пароля: Dec 23, 2026
+u2 (UID 1003) | группы: u2 project | вход: нет данных | смена пароля: Dec 23, 2026
+u3 (UID 1004) | группы: u3 project | вход: Thu Dec 24 02:45:35 +0300 2026 | смена пароля: Dec 23, 2026
+u4 (UID 1005) | группы: u4 readers | вход: нет данных | смена пароля: Dec 23, 2026
+u5 (UID 1006) | группы: u5 readers | вход: нет данных | смена пароля: Dec 23, 2026
+
+=== 7. Параметры sshd ===
+permitrootlogin = no (задан явно: /etc/ssh/sshd_config.d/00-lab.conf:1:PermitRootLogin no)
+port = 22 (по умолчанию)
+logingracetime = 30 (задан явно: /etc/ssh/sshd_config.d/00-lab.conf:7:LoginGraceTime 30)
+maxauthtries = 2 (задан явно: /etc/ssh/sshd_config.d/00-lab.conf:6:MaxAuthTries 2)
+passwordauthentication = no (задан явно: /etc/ssh/sshd_config:57:PasswordAuthentication no)
+pubkeyauthentication = yes (задан явно: /etc/ssh/sshd_config.d/00-lab.conf:2:PubkeyAuthentication yes)
+
+=== 8. Топ-5 процессов по памяти ===
+    PID    PPID USER     %MEM COMMAND
+   3047    3044 root      2.8 dpkg-deb
+    787       1 root      0.8 unattended-upgr
+      1       0 root      0.5 systemd
+    371       1 systemd+  0.5 systemd-resolve
+    322       1 root      0.5 systemd-journal
+
+=== 9. Подозрительные учётные записи ===
+Пустой пароль в /etc/shadow:
+  нет
+Пользователи с UID 0 (кроме root):
+  нет
+
+=== 10. Файлы с suid в /usr/bin и /usr/sbin ===
+     3907     72 -rwsr-xr-x   1 root     root        70632 Dec 15 19:18 /usr/bin/chfn
+     3909     52 -rwsr-xr-x   1 root     root        52808 Dec 15 19:18 /usr/bin/chsh
+     3916     88 -rwsr-xr-x   1 root     root        88248 Dec 15 19:18 /usr/bin/gpasswd
+     3381     72 -rwsr-xr-x   1 root     root        72072 Jul 31 18:34 /usr/bin/mount
+     2741     20 -rwsr-xr-x   1 root     root        18816 Jul 31 18:34 /usr/bin/newgrp
+     3918    120 -rwsr-xr-x   1 root     root       121656 Dec 15 19:18 /usr/bin/passwd
+     4297     84 -rwsr-xr-x   1 root     root        84360 Jul 31 18:34 /usr/bin/su
+    12397    304 -rwsr-xr-x   1 root     root       310552 Sep 29 17:02 /usr/bin/sudo
+     3382     56 -rwsr-xr-x   1 root     root        55688 Jul 31 18:34 /usr/bin/umount
+

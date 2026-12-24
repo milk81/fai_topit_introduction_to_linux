@@ -1,0 +1,8 @@
+#!/bin/bash
+# Запись времени, PID и PPID в ~/script32.log каждые 2 секунды
+
+while true; do
+    ppid=$(awk '/^PPid:/ {print $2}' /proc/$$/status)
+    echo "$(date '+%Y-%m-%d %H:%M:%S') PID=$$ PPID=$ppid" >> ~/script32.log
+    sleep 2
+done

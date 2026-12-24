@@ -1,0 +1,16 @@
+#!/bin/bash
+set -eu
+if (( $# != 2 )) || [[ ! $1 =~ ^[1-9][0-9]{0,5}$ || ! $2 =~ ^[0-9]{1,9}$ ]]; then
+    echo "Использование: $0 количество начальный_номер" >&2
+    exit 2
+fi
+(( EUID == 0 )) || { echo "Требуются права root" >&2; exit 1; }
+for ((n=10#$2; n<10#$2+$1; n++)); do
+    if getent passwd "u$n" >/dev/null; then
+        echo "u$n уже существует"
+        continue
+    fi
+    useradd -m -U -s /bin/bash "u$n"
+    printf 'u%d:DerParol%d\n' "$n" "$n" | chpasswd
+    echo "Создан u$n"
+done
