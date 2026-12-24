@@ -868,19 +868,6 @@ log_run
 cleanup
 echo "Готово: $REPORT_FILE"
 ```
-
-До создания PV запустил скрипт с параметром `PASSPORT/without_lvm.txt`. Конец `PASSPORT/without_lvm.txt` и проверка от пользователя u4
-
-```text
-=== 15. LVM ===
-LVM не используется
-
-
-# runuser -u u4 -- ./script_passport_v4.sh
-Ошибка: нужны права root или членство в группе sudo
-exit code = 1
-```
-
 Содержимое `PASSPORT/inventory.txt`
 
 ```text
